@@ -1,0 +1,116 @@
+{
+  "proteside": {
+    "menu": "Proteside",
+    "title": "Proteside checkout protection",
+    "description": "Loads the Proteside client-side protection on your storefront's payment pages using your public SDK key. Helps you meet PCI DSS 4.0 requirements 6.4.3 and 11.6.1.",
+    "loading": "Loading…",
+    "loadError": "Could not load the Proteside settings.",
+    "section": {
+      "status": "Connection status",
+      "activation": "Activation",
+      "pages": "Where to load the protection",
+      "options": "Options",
+      "storefront": "Storefront setup",
+      "diagnostics": "Diagnostics"
+    },
+    "field": {
+      "sdkKey": "SDK key",
+      "sdkKeyHelp": "Paste the public key from your Proteside dashboard (Settings → Pages and Domains). Format: pk_live_ followed by 32 hex characters. It is public by design.",
+      "siteUrl": "Storefront URL",
+      "siteUrlHelp": "Address of your storefront, sent to Proteside to match the store in your dashboard. Leave empty to use the first origin in STORE_CORS.",
+      "channel": "Release channel",
+      "channelDashboard": "Follow the dashboard (recommended)",
+      "channelStable": "stable",
+      "channelLatest": "latest",
+      "calibration": "Calibration (seconds)",
+      "calibrationHelp": "Only used when the remote configuration cannot be fetched. Normally the value from the dashboard applies. Between 10 and 120, or empty.",
+      "revalidate": "Re-check status every",
+      "hours": "{{count}} hours",
+      "embedRules": "Embed blocking rules in the page (inline config)",
+      "embedRulesHelp": "Copies your active rules and allowed GTM containers from the dashboard into the bootstrapper so blocking starts from the first byte. Refreshed on every status check."
+    },
+    "pages": {
+      "help": "The SDK loads only on the pages you select. The storefront script also follows client-side route changes, so the checkout is protected even when the shopper comes from the cart without a page reload.",
+      "checkout": "Checkout (all steps)",
+      "order_confirmation": "Order confirmation",
+      "cart": "Cart",
+      "account": "My account and login",
+      "catalog": "Store, product, category and collection pages",
+      "all_store": "Entire storefront",
+      "custom": "Custom URL patterns (one per line, * as wildcard)",
+      "customHelp": "Paths of your storefront, for example /*/promo/*. The country or locale prefix is part of the path."
+    },
+    "status": {
+      "active": "Active",
+      "grace": "Grace period",
+      "suspended": "Suspended",
+      "inactive": "Inactive",
+      "invalid": "Invalid key",
+      "unknown": "Not verified yet",
+      "connectionError": "Connection error",
+      "plan": "Plan: {{plan}}",
+      "checked": "Last check: {{when}}",
+      "never": "never",
+      "domainMismatch": "This key belongs to a store registered under a different domain. Protection still loads, but check the store in your dashboard.",
+      "graceNotice": "Your Proteside subscription is in its grace period. Update your billing to keep the protection active.",
+      "suspendedNotice": "Your Proteside subscription is not active, so the storefront does not load the protection. Reactivate it in the dashboard.",
+      "invalidNotice": "Proteside did not recognize this SDK key. Copy it again from the dashboard (Settings → Pages and Domains).",
+      "connectionNotice": "Proteside could not be reached ({{message}}). The last known status is kept for up to 48 hours.",
+      "connectionLost": "Proteside has not been reachable for more than 48 hours, so the protection stopped loading. Check that the Medusa server can reach app.proteside.com."
+    },
+    "action": {
+      "save": "Save changes",
+      "saving": "Saving…",
+      "check": "Check status",
+      "checking": "Checking…",
+      "openDashboard": "Open Proteside dashboard",
+      "getProteside": "Get Proteside",
+      "noAccount": "Don't have an account yet?"
+    },
+    "notice": {
+      "saved": "Settings saved.",
+      "validated": "Settings saved and status refreshed.",
+      "checked": "Status refreshed.",
+      "error": "Something went wrong. Try again."
+    },
+    "error": {
+      "invalid_sdk_key": "The SDK key format is invalid. Expected pk_live_ or pk_test_ followed by 32 hex characters.",
+      "invalid_url": "Enter a full http(s) address, for example https://shop.example.com.",
+      "invalid_patterns": "The patterns are too long.",
+      "invalid_calibration": "Use a whole number between 10 and 120, or leave it empty.",
+      "invalid_interval": "Choose 6, 12 or 24 hours.",
+      "generic": "Check the highlighted field."
+    },
+    "storefront": {
+      "intro": "The storefront prints the Proteside script as the first item of <head>. It fetches it from this Medusa server (GET /store/proteside/snippet, with your publishable API key) and caches it, so no request to Proteside happens on page loads.",
+      "nextjs": "Next.js starter: copy storefront/nextjs/proteside.tsx from the plugin package into src/lib, then render <ProtesideScript /> as the first child of <head> in src/app/layout.tsx.",
+      "orderTitle": "Installation order on Next.js",
+      "order": "Next.js always places its own async scripts before any inline script in <head>, so the SDK reports INSTALLATION_ORDER_WARNING and Proteside.getStatus().installationOrderValid is false. In our tests none of those scripts had run when the bootstrapper ran. To hide the warning, open that alert in the dashboard (Alerts) and choose \"Stop warning for this store\".",
+      "readme": "Full instructions are in the plugin README."
+    },
+    "diag": {
+      "decision": "Protection",
+      "on": "Loading on the selected pages",
+      "off": "Not loading",
+      "reason_no_key": "no SDK key",
+      "reason_not_verified": "status not verified yet",
+      "reason_not_entitled": "subscription not active",
+      "reason_connection_lost": "Proteside unreachable for more than 48 hours",
+      "reason_no_pages": "no page selected",
+      "channel": "Release channel in use",
+      "channelSource_dashboard": "from the dashboard",
+      "channelSource_default": "default",
+      "channelSource_manual": "manual",
+      "shield": "shield.js",
+      "bootstrapper": "Bundled bootstrapper",
+      "rules": "Inline rules / GTM containers",
+      "csp": "CSP hash of the inline script",
+      "cspHelp": "Add it to script-src if your storefront has a Content-Security-Policy. It changes when your inline rules change.",
+      "size": "Inline script size",
+      "site": "Storefront URL sent to Proteside",
+      "patterns": "Path patterns",
+      "nextCheck": "Next scheduled check",
+      "verify": "To verify, open the checkout and run Proteside.getStatus() in the browser console."
+    }
+  }
+}

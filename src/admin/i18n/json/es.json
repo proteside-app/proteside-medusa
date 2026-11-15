@@ -1,0 +1,116 @@
+{
+  "proteside": {
+    "menu": "Proteside",
+    "title": "Protección de checkout Proteside",
+    "description": "Carga la protección client-side de Proteside en las páginas de pago de tu tienda usando tu clave pública del SDK. Ayuda a cumplir los requisitos 6.4.3 y 11.6.1 de PCI DSS 4.0.",
+    "loading": "Cargando…",
+    "loadError": "No se pudo cargar la configuración de Proteside.",
+    "section": {
+      "status": "Estado de la conexión",
+      "activation": "Activación",
+      "pages": "Dónde cargar la protección",
+      "options": "Opciones",
+      "storefront": "Configuración de la tienda",
+      "diagnostics": "Diagnóstico"
+    },
+    "field": {
+      "sdkKey": "Clave del SDK",
+      "sdkKeyHelp": "Pega la clave pública de tu dashboard de Proteside (Configuración → Páginas y Dominios). Formato: pk_live_ seguido de 32 caracteres hexadecimales. Es pública por diseño.",
+      "siteUrl": "URL de la tienda",
+      "siteUrlHelp": "Dirección de tu tienda, enviada a Proteside para identificar la tienda en tu dashboard. Déjala vacía para usar el primer origen de STORE_CORS.",
+      "channel": "Canal de release",
+      "channelDashboard": "Seguir el dashboard (recomendado)",
+      "channelStable": "stable",
+      "channelLatest": "latest",
+      "calibration": "Calibración (segundos)",
+      "calibrationHelp": "Solo se usa cuando la configuración remota no puede cargarse. Normalmente se aplica el valor del dashboard. Entre 10 y 120, o vacío.",
+      "revalidate": "Verificar estado cada",
+      "hours": "{{count}} horas",
+      "embedRules": "Incluir reglas de bloqueo en la página (config inline)",
+      "embedRulesHelp": "Copia tus reglas activas y los contenedores GTM permitidos del dashboard al bootstrapper para que el bloqueo empiece desde el primer byte. Se actualiza en cada verificación de estado."
+    },
+    "pages": {
+      "help": "El SDK carga solo en las páginas que elijas. El script de la tienda también sigue la navegación interna, así que el checkout queda protegido aunque el cliente llegue desde el carrito sin recargar la página.",
+      "checkout": "Checkout (todos los pasos)",
+      "order_confirmation": "Confirmación del pedido",
+      "cart": "Carrito",
+      "account": "Mi cuenta e inicio de sesión",
+      "catalog": "Páginas de tienda, producto, categoría y colección",
+      "all_store": "Toda la tienda",
+      "custom": "Patrones de URL personalizados (uno por línea, * como comodín)",
+      "customHelp": "Rutas de tu tienda, por ejemplo /*/promo/*. El prefijo de país o idioma forma parte de la ruta."
+    },
+    "status": {
+      "active": "Activo",
+      "grace": "Período de gracia",
+      "suspended": "Suspendido",
+      "inactive": "Inactivo",
+      "invalid": "Clave inválida",
+      "unknown": "Aún no verificado",
+      "connectionError": "Error de conexión",
+      "plan": "Plan: {{plan}}",
+      "checked": "Última verificación: {{when}}",
+      "never": "nunca",
+      "domainMismatch": "Esta clave pertenece a una tienda registrada en otro dominio. La protección sigue cargando, pero revisa la tienda en tu dashboard.",
+      "graceNotice": "Tu suscripción de Proteside está en período de gracia. Actualiza tu facturación para mantener la protección activa.",
+      "suspendedNotice": "Tu suscripción de Proteside no está activa, por eso la tienda no carga la protección. Reactívala en el dashboard.",
+      "invalidNotice": "Proteside no reconoció esta clave del SDK. Cópiala de nuevo desde el dashboard (Configuración → Páginas y Dominios).",
+      "connectionNotice": "No se pudo contactar con Proteside ({{message}}). El último estado conocido se mantiene hasta 48 horas.",
+      "connectionLost": "Proteside lleva más de 48 horas sin responder, por eso la protección dejó de cargar. Revisa que el servidor de Medusa pueda acceder a app.proteside.com."
+    },
+    "action": {
+      "save": "Guardar cambios",
+      "saving": "Guardando…",
+      "check": "Verificar estado",
+      "checking": "Verificando…",
+      "openDashboard": "Abrir dashboard de Proteside",
+      "getProteside": "Contratar Proteside",
+      "noAccount": "¿Aún no tienes cuenta?"
+    },
+    "notice": {
+      "saved": "Configuración guardada.",
+      "validated": "Configuración guardada y estado actualizado.",
+      "checked": "Estado actualizado.",
+      "error": "Algo salió mal. Inténtalo de nuevo."
+    },
+    "error": {
+      "invalid_sdk_key": "El formato de la clave del SDK no es válido. Se espera pk_live_ o pk_test_ seguido de 32 caracteres hexadecimales.",
+      "invalid_url": "Ingresa una dirección http(s) completa, por ejemplo https://tienda.ejemplo.com.",
+      "invalid_patterns": "Los patrones son demasiado largos.",
+      "invalid_calibration": "Usa un número entero entre 10 y 120, o déjalo vacío.",
+      "invalid_interval": "Elige 6, 12 o 24 horas.",
+      "generic": "Revisa el campo destacado."
+    },
+    "storefront": {
+      "intro": "La tienda imprime el script de Proteside como primer elemento del <head>. Lo obtiene de este servidor Medusa (GET /store/proteside/snippet, con tu clave publicable) y lo guarda en caché, así que no hay ninguna llamada a Proteside al cargar las páginas.",
+      "nextjs": "Starter de Next.js: copia storefront/nextjs/proteside.tsx del paquete del plugin a src/lib y renderiza <ProtesideScript /> como primer hijo del <head> en src/app/layout.tsx.",
+      "orderTitle": "Orden de instalación en Next.js",
+      "order": "Next.js siempre coloca sus propios scripts async antes de cualquier script inline del <head>, así que el SDK registra INSTALLATION_ORDER_WARNING y Proteside.getStatus().installationOrderValid queda en false. En nuestras pruebas ninguno de esos scripts se había ejecutado cuando corrió el bootstrapper. Para ocultar el aviso, abre esa alerta en el dashboard (Alertas) y elige \"No avisar más en esta tienda\".",
+      "readme": "Las instrucciones completas están en el README del plugin."
+    },
+    "diag": {
+      "decision": "Protección",
+      "on": "Cargando en las páginas elegidas",
+      "off": "No está cargando",
+      "reason_no_key": "sin clave del SDK",
+      "reason_not_verified": "estado aún no verificado",
+      "reason_not_entitled": "la suscripción no está activa",
+      "reason_connection_lost": "Proteside sin responder hace más de 48 horas",
+      "reason_no_pages": "ninguna página elegida",
+      "channel": "Canal de release en uso",
+      "channelSource_dashboard": "del dashboard",
+      "channelSource_default": "predeterminado",
+      "channelSource_manual": "manual",
+      "shield": "shield.js",
+      "bootstrapper": "Bootstrapper incluido",
+      "rules": "Reglas inline / contenedores GTM",
+      "csp": "Hash CSP del script inline",
+      "cspHelp": "Agrégalo a script-src si tu tienda tiene Content-Security-Policy. Cambia cuando cambian tus reglas inline.",
+      "size": "Tamaño del script inline",
+      "site": "URL de la tienda enviada a Proteside",
+      "patterns": "Patrones de ruta",
+      "nextCheck": "Próxima verificación programada",
+      "verify": "Para verificar, abre el checkout y ejecuta Proteside.getStatus() en la consola del navegador."
+    }
+  }
+}
