@@ -18,7 +18,7 @@ partes.
 
 **En el servidor Medusa (este paquete)**
 
-- Una página en el admin en **Configuración → Proteside** para pegar la clave del SDK y elegir las
+- Una página en el admin en **Configuraciones → Proteside** para pegar la clave del SDK y elegir las
   páginas.
 - Un módulo que guarda la configuración y el estado de la suscripción en tu base de datos. El estado se
   verifica con Proteside al guardar, al pulsar **Verificar estado** y con un job programado (cada 6, 12
@@ -44,7 +44,7 @@ SDK, que solo carga en las páginas elegidas.
 - Medusa **2.22** o más reciente (probado en 2.22.7) y Node.js 22.
 - Una tienda en la que puedas editar el `<head>` raíz: el starter oficial de Next.js (probado con
   Next.js 15.3 y React 19) o cualquier otro framework.
-- Una cuenta Proteside. La clave del SDK está en el dashboard en **Configuración → Páginas y Dominios**.
+- Una cuenta Proteside. La clave del SDK está en el dashboard en **Ajustes → Páginas y Dominios**.
 
 ## Instalación
 
@@ -79,7 +79,7 @@ npx medusa db:migrate
 
 ### 2. Actívalo en el admin
 
-Abre **Configuración → Proteside**, pega la clave del SDK (`pk_live_…`) y guarda. El estado pasa a
+Abre **Configuraciones → Proteside**, pega la clave del SDK (`pk_live_…`) y guarda. El estado pasa a
 **Activo** cuando la suscripción está activa. Revisa la URL de la tienda (se envía a Proteside para
 identificar tu tienda; por defecto, el primer origen de `STORE_CORS`).
 
@@ -194,7 +194,7 @@ clientes según exijan el RGPD / la LGPD. Detalles de lo que recoge el SDK: <htt
 ## Lo que no hace
 
 - No agrega el sello de Proteside: el sello es un snippet estático que copias del dashboard
-  (Configuración → Tienda).
+  (Ajustes → Tienda).
 - Nunca llama a Proteside al renderizar una página y no guarda secretos (la clave del SDK es pública).
 
 ## Limitaciones
