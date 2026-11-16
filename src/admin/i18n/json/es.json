@@ -15,7 +15,7 @@
     },
     "field": {
       "sdkKey": "Clave del SDK",
-      "sdkKeyHelp": "Pega la clave pública de tu dashboard de Proteside (Configuración → Páginas y Dominios). Formato: pk_live_ seguido de 32 caracteres hexadecimales. Es pública por diseño.",
+      "sdkKeyHelp": "Pega la clave pública de tu dashboard de Proteside (Ajustes → Páginas y Dominios). Formato: pk_live_ seguido de 32 caracteres hexadecimales. Es pública por diseño.",
       "siteUrl": "URL de la tienda",
       "siteUrlHelp": "Dirección de tu tienda, enviada a Proteside para identificar la tienda en tu dashboard. Déjala vacía para usar el primer origen de STORE_CORS.",
       "channel": "Canal de release",
@@ -54,7 +54,7 @@
       "domainMismatch": "Esta clave pertenece a una tienda registrada en otro dominio. La protección sigue cargando, pero revisa la tienda en tu dashboard.",
       "graceNotice": "Tu suscripción de Proteside está en período de gracia. Actualiza tu facturación para mantener la protección activa.",
       "suspendedNotice": "Tu suscripción de Proteside no está activa, por eso la tienda no carga la protección. Reactívala en el dashboard.",
-      "invalidNotice": "Proteside no reconoció esta clave del SDK. Cópiala de nuevo desde el dashboard (Configuración → Páginas y Dominios).",
+      "invalidNotice": "Proteside no reconoció esta clave del SDK. Cópiala de nuevo desde el dashboard (Ajustes → Páginas y Dominios).",
       "connectionNotice": "No se pudo contactar con Proteside ({{message}}). El último estado conocido se mantiene hasta 48 horas.",
       "connectionLost": "Proteside lleva más de 48 horas sin responder, por eso la protección dejó de cargar. Revisa que el servidor de Medusa pueda acceder a app.proteside.com."
     },

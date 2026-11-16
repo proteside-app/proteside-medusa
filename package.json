@@ -1,6 +1,6 @@
 {
   "name": "@proteside/medusa",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Proteside checkout protection for Medusa: loads the Proteside client-side protection on your storefront's payment pages (PCI DSS 4.0 requirements 6.4.3 and 11.6.1).",
   "author": "Proteside <team@proteside.com>",
   "license": "MIT",

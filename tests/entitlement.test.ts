@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert'
 import { describe, it } from 'node:test'
-import { TOLERANCE_MS } from '../src/lib/constants'
+import { PLUGIN_VERSION, TOLERANCE_MS } from '../src/lib/constants'
 import {
   applyConfig,
   applyStatus,
@@ -110,9 +110,9 @@ describe('API client', () => {
     assert.equal(u.searchParams.get('key'), KEY)
     assert.equal(u.searchParams.get('site'), 'https://shop.example.com')
     assert.equal(u.searchParams.get('platform'), 'medusa')
-    assert.equal(u.searchParams.get('version'), '1.0.0')
+    assert.equal(u.searchParams.get('version'), PLUGIN_VERSION)
     const h = seen[0].init?.headers as Record<string, string>
-    assert.equal(h['User-Agent'], 'Proteside-Medusa/1.0.0; https://shop.example.com')
+    assert.equal(h['User-Agent'], `Proteside-Medusa/${PLUGIN_VERSION}; https://shop.example.com`)
     assert.equal(h['Cache-Control'], 'no-store')
   })
 

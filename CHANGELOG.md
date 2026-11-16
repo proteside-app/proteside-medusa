@@ -3,6 +3,13 @@
 All notable changes to Proteside for Medusa. Format based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.1] - 2026-11-15
+
+### Fixed
+- Spanish admin: the Proteside dashboard menu is named **Ajustes → Páginas y Dominios** (it said
+  "Configuración"), in the SDK key help and in the invalid-key notice.
+- README.es: Medusa admin menu **Configuraciones → Proteside** and Proteside dashboard menus **Ajustes → …**.
+
 ## [1.0.0] - 2026-11-15
 
 First release, for Medusa 2.22.
