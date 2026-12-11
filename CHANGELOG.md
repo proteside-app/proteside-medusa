@@ -3,6 +3,12 @@
 All notable changes to Proteside for Medusa. Format based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.2] - 2026-12-11
+
+### Changed
+- READMEs (en, pt-BR, es): video on how the Pix QR code scam on an online store works (in Portuguese).
+  No code change.
+
 ## [1.0.1] - 2026-11-15
 
 ### Fixed

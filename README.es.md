@@ -11,6 +11,10 @@ monitorea el checkout en el navegador del cliente contra e-skimming (Magecart), 
 fraudulentas. Ayuda a cumplir los requisitos 6.4.3 y 11.6.1 de PCI DSS 4.0; el plugin por sí solo no
 hace que la tienda cumpla, lo que evalúa tu adquirente o QSA.
 
+Cómo funciona la estafa del código QR de Pix en una tienda online (video en portugués):
+
+[![Cómo funciona la estafa del código QR de Pix en una tienda online](https://img.youtube.com/vi/nsJxGjpvqLo/hqdefault.jpg)](https://www.youtube.com/watch?v=nsJxGjpvqLo)
+
 ## Cómo funciona
 
 Medusa es headless: la tienda es una app separada (Next.js en el starter oficial). El plugin tiene dos

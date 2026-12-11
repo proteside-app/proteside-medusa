@@ -1,5 +1,5 @@
 /** Version of this plugin. Keep in sync with package.json (tests/snippet.test.ts checks it). */
-export const PLUGIN_VERSION = '1.0.1'
+export const PLUGIN_VERSION = '1.0.2'
 
 /** Value sent as `platform` to the Proteside status endpoint. */
 export const PLATFORM = 'medusa'

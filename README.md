@@ -11,6 +11,10 @@ malicious script injection, form hijacking and overlay fraud. It helps you meet 
 requirements 6.4.3 and 11.6.1; the plugin alone does not make a store compliant, which is assessed by
 your acquirer or QSA.
 
+How the Pix QR code scam on an online store works (video in Portuguese):
+
+[![How the Pix QR code scam on an online store works](https://img.youtube.com/vi/nsJxGjpvqLo/hqdefault.jpg)](https://www.youtube.com/watch?v=nsJxGjpvqLo)
+
 ## How it works
 
 Medusa is headless: the storefront is a separate app (Next.js in the official starter). The plugin has

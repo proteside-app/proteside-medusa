@@ -11,6 +11,10 @@ cripto), injeção de scripts maliciosos, sequestro de formulários e sobreposi�
 atender os requisitos 6.4.3 e 11.6.1 do PCI DSS 4.0; o plugin sozinho não torna a loja conforme, o que
 é avaliado pelo seu adquirente ou QSA.
 
+Veja como funciona o golpe do QR Code Pix na loja virtual:
+
+[![Golpe do QR Code Pix na loja virtual: como funciona](https://img.youtube.com/vi/nsJxGjpvqLo/hqdefault.jpg)](https://www.youtube.com/watch?v=nsJxGjpvqLo)
+
 ## Como funciona
 
 O Medusa é headless: a vitrine é um app separado (Next.js no starter oficial). O plugin tem duas partes.
