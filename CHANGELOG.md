@@ -3,6 +3,24 @@
 All notable changes to Proteside for Medusa. Format based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.3] - 2026-12-30
+
+**Action needed:** copy [`storefront/nextjs/proteside.tsx`](https://github.com/proteside-app/proteside-medusa/blob/main/storefront/nextjs/proteside.tsx) into your storefront again. The file lives in
+your storefront, so updating the npm package alone does not change it.
+
+### Fixed
+- Storefront component: it now also reads `NEXT_PUBLIC_MEDUSA_BACKEND_URL`, the variable used by the
+  current official starter. With only `MEDUSA_BACKEND_URL` supported, the script was silently not printed
+  on that starter and the checkout was not protected.
+- npm and the Medusa integrations directory showed the Portuguese README. The translations moved to
+  `docs/`, so the package has a single README (English).
+- Admin: the plan is shown with its commercial name (Store, Business 100K) instead of the internal id.
+
+### Added
+- Storefront component: a `[proteside]` warning in the storefront's server log when a variable is missing
+  or the Medusa server does not answer.
+- Tested with Medusa 2.25.8 (admin on React 19) and the official starter on Next.js 16.5.
+
 ## [1.0.2] - 2026-12-11
 
 ### Changed

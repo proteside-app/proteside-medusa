@@ -1,4 +1,22 @@
-# Verification: Proteside for Medusa 1.0.0
+# Verification: Proteside for Medusa
+
+## 1.0.3 (2026-12-30)
+
+Medusa 2.25.8 (admin on React 19.3), official starter `medusajs/dtc-starter` with Next.js 16.5 in a production
+build and its default environment variables, mock of the Proteside API, real shield.js (SDK 1.2.1).
+
+| Check | Result |
+| --- | --- |
+| `npm test` | 51/51 pass, including the storefront component (both variables, warnings) |
+| Component from 1.0.2 on this starter | script not printed (the bug fixed here) |
+| Component from 1.0.3 on this starter | bootstrapper in the HTML; product and cart do not load the SDK; cart to checkout loads it in the same document (`initialized`, `rulesApplied`) |
+| Admin: save a key, status, plan name | Active, "Business 100K" |
+| README recorded by npm (publish to a local registry) | 1.0.2: `README.pt-BR.md`; 1.0.3: `README.md` |
+
+Next.js 16.5 also places its own scripts first (17 before the bootstrapper), so the installation order warning
+described below still applies.
+
+## 1.0.0
 
 Date: 2026-11-15. Environment: macOS, Node.js 22.23.4, PostgreSQL 17.12 (local, temporary),
 Medusa 2.22.7 (`create-medusa-app@2.22.7` with demo data), official storefront

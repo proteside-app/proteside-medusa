@@ -1,6 +1,7 @@
 import { MedusaService } from "@medusajs/framework/utils"
 import ProtesideSetting from "./models/proteside-setting"
 import { PLUGIN_VERSION } from "../../lib/constants"
+import { planLabel } from "../../lib/plan"
 import {
   applyConfig,
   applyStatus,
@@ -162,7 +163,7 @@ class ProtesideModuleService extends MedusaService({ ProtesideSetting }) {
       settings,
       state: {
         status: state.status,
-        plan: state.plan,
+        plan: planLabel(state.plan),
         graceUntil: state.graceUntil,
         domainMismatch: state.domainMismatch,
         checkedAt: state.checkedAt,

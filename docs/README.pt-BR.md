@@ -1,6 +1,6 @@
 # Proteside para Medusa
 
-[English](README.md) · [Español](README.es.md)
+[English](../README.md) · [Español](README.es.md)
 
 **Instalação:** `npm install @proteside/medusa`, ou baixe o pacote anexado à [versão mais recente](https://github.com/proteside-app/proteside-medusa/releases/latest). Este repositório é publicado pela equipe Proteside só para download; ele não aceita contribuições. Dúvidas: [team@proteside.com](mailto:team@proteside.com).
 
@@ -43,9 +43,9 @@ são contadas pelo SDK, que só carrega nas páginas escolhidas.
 
 ## Requisitos
 
-- Medusa **2.22** ou mais novo (testado no 2.22.7) e Node.js 22.
+- Medusa **2.22** ou mais novo (testado no 2.22.7 e no 2.25.8) e Node.js 22.
 - Uma vitrine em que você possa editar o `<head>` raiz: o starter Next.js oficial (testado com Next.js
-  15.3 e React 19) ou qualquer outro framework.
+  15.3 e 16.5, React 19) ou qualquer outro framework.
 - Uma conta Proteside. A chave do SDK fica no dashboard em **Configurações → Páginas e Domínios**.
 
 ## Instalação
@@ -108,8 +108,10 @@ export default function RootLayout(props: { children: React.ReactNode }) {
 }
 ```
 
-Ele usa as variáveis `MEDUSA_BACKEND_URL` e `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` que o starter já tem,
-e o Next.js guarda o script por 5 minutos. Use um `<script>` comum como no componente, não
+Ele usa as variáveis que o starter já tem: `NEXT_PUBLIC_MEDUSA_BACKEND_URL` (ou `MEDUSA_BACKEND_URL`,
+usada pelos starters antigos) e `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY`. Se uma delas faltar, ou se o Medusa
+não responder, o script não é impresso e um aviso `[proteside]` aparece no log do servidor da vitrine.
+O Next.js guarda o script por 5 minutos. Use um `<script>` comum como no componente, não
 `next/script`: o bootstrapper precisa rodar enquanto o HTML é lido.
 
 **Outras vitrines.** No servidor, faça a requisição:
@@ -162,7 +164,7 @@ componente Next.js).
 O SDK confere se o bootstrapper é o primeiro script da página. Numa vitrine Next.js ele não é: o React
 sempre coloca os scripts `async` do próprio Next.js acima de qualquer script inline do `<head>`, então
 o SDK registra `INSTALLATION_ORDER_WARNING` e `Proteside.getStatus().installationOrderValid` fica
-`false`. Testamos o starter oficial (Next.js 15.3.9, build de produção, cache frio e quente): quando o
+`false`. Testamos o starter oficial (Next.js 15.3.9 e 16.5, build de produção): quando o
 bootstrapper rodou, nenhum desses scripts do Next.js tinha executado (`webpackChunk_N_E` ainda não
 existia). Para esconder o aviso, abra o alerta no dashboard Proteside (**Alertas**) e escolha **Não
 avisar mais nesta loja**. Em vitrines que geram o HTML sem esse reordenamento, coloque a tag em primeiro
@@ -204,7 +206,9 @@ clientes conforme a LGPD / GDPR. Detalhes do que o SDK coleta: <https://docs.pro
 - Quando uma página Next.js responde 404 via `notFound()` (por exemplo, o checkout do starter sem
   carrinho), o Next.js monta o `<head>` no navegador e o script inline não roda nessa página. Não há
   pagamento ali; a próxima página com resposta normal carrega a proteção.
-- Testado apenas com o Medusa 2.22.7 e o starter Next.js oficial.
+- Testado apenas com o Medusa 2.22.7 e 2.25.8 e o starter Next.js oficial.
+- O `proteside.tsx` fica na sua vitrine: atualizar o pacote npm não atualiza esse arquivo. Copie de novo
+  quando o changelog disser que ele mudou (última mudança: 1.0.3).
 
 ## Desenvolvimento
 
